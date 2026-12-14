@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Mike | Digital Solutions</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #172033;
+}
+
+/* HEADER */
+
+header {
+    background: #101c35;
+    color: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #d5a83b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #e5b94b;
+}
+
+.logo span {
+    color: white;
+}
+
+/* DESKTOP NAVIGATION */
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #e5b94b;
+}
+
+/* HAMBURGER */
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 998;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 550px;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero-text .welcome {
+    color: #c49325;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 span {
+    color: #c49325;
+}
+
+.hero-text p {
+    line-height: 1.8;
+    color: #5c6473;
+    margin-bottom: 25px;
+}
+
+.hero-image img {
+    width: 320px;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.btn {
+    display: inline-block;
+    background: #d5a83b;
+    color: #101c35;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #101c35;
+    color: white;
+}
+
+/* GENERAL SECTIONS */
+
+section:not(.hero) {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #687386;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: #5c6473;
+}
+
+/* SERVICES */
+
+.services {
+    background: #f1f4f8;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card .symbol {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #687386;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+    text-align: center;
+}
+
+.contact p {
+    color: #687386;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101c35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer span {
+    color: #e5b94b;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -280px;
+        width: 260px;
+        height: 100vh;
+        background: #101c35;
+        display: flex;
+        flex-direction: column;
+        padding: 100px 30px;
+        gap: 30px;
+        transition: right 0.35s ease;
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .hero-image img {
+        width: 260px;
+        height: 320px;
+    }
+
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 28px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        POWER <span>MIKE.</span>
+    </div>
+
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Open navigation" aria-expanded="false">
+        ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <div class="welcome">WELCOME TO MY WEBSITE</div>
+
+        <h1>
+            Building Digital
+            <span>Solutions</span>
+            For Tomorrow
+        </h1>
+
+        <p>
+            We create modern websites and digital experiences
+            that help businesses grow. Our mission is to turn
+            creative ideas into professional digital solutions.
+        </p>
+
+        <a href="#contact" class="btn">Get Started</a>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="profile.jpg" alt="Power Mike">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>About Power Mike</h2>
+        <p>Creativity, Innovation and Excellence</p>
+    </div>
+
+    <p>
+        Welcome to Power Mike. We believe in building
+        professional digital experiences that make businesses
+        stand out. We focus on creativity, quality and
+        customer satisfaction.
+        <br><br>
+        We Build. We Maintain. We Achieve.
+    </p>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Explore what we offer</p>
+    </div>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <div class="symbol">💻</div>
+            <h3>Web Design</h3>
+            <p>Professional and responsive website development.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="symbol">👔</div>
+            <h3>Fashion</h3>
+            <p>Fashion products and modern clothing designs.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="symbol">🎂</div>
+            <h3>Bakery</h3>
+            <p>Beautiful cakes, pastries and bakery products.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="symbol">👞</div>
+            <h3>Shoe Making</h3>
+            <p>Quality footwear and professional shoe designs.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Let's work together and build something great.</p>
+    </div>
+
+    <p>Have a project or business enquiry?</p>
+
+    <a href="mailto:your-email@example.com" class="btn">
+        Contact Power Mike
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        &copy; 2026 <span>Power Mike.</span>
+        All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+const overlay = document.getElementById("overlay");
+
+function openMenu() {
+    navLinks.classList.add("active");
+    overlay.classList.add("active");
+    menuBtn.innerHTML = "&times;";
+    menuBtn.setAttribute("aria-expanded", "true");
+}
+
+function closeMenu() {
+    navLinks.classList.remove("active");
+    overlay.classList.remove("active");
+    menuBtn.innerHTML = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
+}
+
+menuBtn.addEventListener("click", () => {
+    if (navLinks.classList.contains("active")) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+});
+
+overlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+</script>
+
+</body>
+</html>

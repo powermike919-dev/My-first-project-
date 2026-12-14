@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>General Work</title>
+</head>
+<style>
+  *{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+  }
+  body{
+    background: floralwhite;
+    padding: 5px;
+    margin: auto ;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.5rem;
+  }
+  header{
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    background: #444;
+  }
+  .heading{
+    color: navy;
+  }
+  .nav-links{
+    display: flex;
+    gap: 30px;
+    font-size: 25px;
+  }
+  nav a{
+    text-decoration: none;
+    color: navy;
+    font-size: 30px;
+  }
+  nav a:hover{
+    background: red;
+    transform: 1.5px;
+  }
+  nav a:active{
+    color: green;
+  }
+  .button{
+    font-size: 25px;
+  }
+  .section-1{
+    padding: 25px;
+    display: flex;
+    gap: 150px;
+  }
+  .heading-2{
+  }
+  img{
+    width:30%;
+    border-radius: 10%;
+  }
+  
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: white;
+    margin: 6px;
+    transition: 0.3s;
+}
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100vh;
+    background: transparent;
+    z-index: 4;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* Mobile screen */
+
+@media (max-width:768px) {
+    .hamburger {
+    display: block;
+        z-index: 10;
+    }
+    .heading{
+      font-size: 25px;
+    }
+
+    .nav-links{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+
+        position: fixed;
+        top: 0;
+        right: -50%;
+        width: 50%;
+        height: 100vh;
+
+        background: #14213d;
+        transition: right 0.4s ease;
+        z-index: 5;
+    }
+    .section-1{
+      display:flex;
+      font-size: 10px;
+      justify-content: space-between;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+    span{
+      display: flex;
+      width: 25px;
+    }
+    
+    }
+</style>
+
+<body>
+  <header>
+    <h1 class="heading">MY LOGO</h1>
+    <button>
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <div class="nav-bars">
+       <nav class="nav-links">
+          <a href="#">Home</a>
+          <a href="#About">About</a>
+          <a href="#Contact">Contact</a>
+          <a href="#service">service</a>
+         <a href="#Page"><button class="button">log In</button></a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="section-1">
+    <div>
+       <h1 class="heading-2">Welcome to My Website</h1>
+        <p>I am Mike by Name, A professional web developer</p>
+    </div>
+    <img src="mike.png" alt="my picture" />
+  </section>
+  <footer>
+    <hr />
+    @copyrite
+  </footer>
+</body>
+
+</html>
